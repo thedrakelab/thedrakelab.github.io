@@ -2,13 +2,67 @@
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import { url } from '../lib/url';
+import { getEntry } from 'astro:content';
 
 interface Props { title?: string; description?: string; }
-const { title, description = 'The Ocean and Climate Dynamics group at UC Irvine studies the fluid dynamics of the ocean and how they shape the evolution of the Earth system.' } = Astro.props;
+const { title, description = 'The Ocean and Climate Dynamics group (the Drake Lab), led by Prof. Henri F. Drake at UC Irvine, studies the fluid dynamics of the ocean and how they shape the evolution of the Earth system.' } = Astro.props;
 const siteName = 'Ocean and Climate Dynamics';
 // Set automatically inside GitHub Actions (e.g. "owner/repo"); used for the "edit on GitHub" link.
 const repo = process.env.GITHUB_REPOSITORY;
-const fullTitle = title ? `${title} · ${siteName}` : siteName;
+// Search-friendly titles: people look for "Drake Lab", "Henri Drake" and "UC Irvine".
+const fullTitle = title ? `${title} · Drake Lab at UC Irvine` : `${siteName} · Drake Lab at UC Irvine`;
+
+// Canonical URL of this page and structured data (schema.org JSON-LD) for search engines.
+const siteRoot = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const pi = await getEntry('people', 'henri-drake');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ResearchOrganization',
+      '@id': `${siteRoot}#group`,
+      name: 'Ocean and Climate Dynamics group',
+      alternateName: ['Drake Lab', 'The Drake Lab', 'Ocean and Climate Dynamics @ UCI'],
+      url: siteRoot,
+      logo: new URL('images/logo-mark.svg', siteRoot).href,
+      description,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '3212 Croul Hall',
+        addressLocality: 'Irvine',
+        addressRegion: 'CA',
+        postalCode: '92697-3100',
+        addressCountry: 'US',
+      },
+      parentOrganization: {
+        '@type': 'Organization',
+        name: 'Department of Earth System Science, University of California, Irvine',
+        url: 'https://www.ess.uci.edu/',
+      },
+      founder: { '@id': `${siteRoot}#henri-drake` },
+      sameAs: ['https://github.com/thedrakelab'],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteRoot}#henri-drake`,
+      name: pi?.data.name ?? 'Henri F. Drake',
+      alternateName: 'Henri Drake',
+      jobTitle: 'Assistant Professor of Earth System Science',
+      url: new URL('people/', siteRoot).href,
+      ...(pi?.data.photo ? { image: new URL(pi.data.photo.replace(/^\//, ''), siteRoot).href } : {}),
+      ...(pi?.data.email ? { email: pi.data.email } : {}),
+      worksFor: { '@id': `${siteRoot}#group` },
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'University of California, Irvine', url: 'https://uci.edu/' },
+      sameAs: [
+        pi?.data.orcid && `https://orcid.org/${pi.data.orcid}`,
+        pi?.data.scholar && `https://scholar.google.com/citations?user=${pi.data.scholar}`,
+        'https://github.com/hdrake',
+        'https://scholarconnect.uci.edu/hfdrake',
+      ].filter(Boolean),
+    },
+  ],
+};
 
 const nav = [
   ['Overview', ''],
@@ -34,8 +88,14 @@ const active = (p: string) => (p === '' ? here === '' : here.startsWith(p));
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:wght@600;700&display=swap" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href={url('sitemap.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

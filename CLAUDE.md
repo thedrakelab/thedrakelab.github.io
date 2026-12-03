@@ -80,6 +80,12 @@ failing PR can be merged (this broke deploys from 2026-11-18 to 2026-12-03).
   CV steps are `continue-on-error`; on failure the committed PDF ships and the run shows a warning. Runs on push
   to main and weekly. Not yet exercised on GitHub (written 2026-11-17, before the repo had a remote).
 - Group-member bolding (`matchMember`) matches by ORCID iD, then by family name + first initial against `content/people/`.
+- **Search engines (added 2026-12-03, for the move off faculty.sites.uci.edu/drakelab):** `Base.astro` emits
+  `<title>` ending in "Drake Lab at UC Irvine", a canonical URL, Open Graph tags, and schema.org JSON-LD
+  (ResearchOrganization + Person, with `sameAs` links built from `content/people/henri-drake.md`).
+  `src/lib/sitemap-integration.mjs` writes `dist/sitemap.xml` and `dist/robots.txt` after each build (no extra
+  dependency). The old WordPress site 301-redirects here via its Safe Redirect Manager plugin; keep that site
+  alive (renew it in UCI's annual site inventory) so the redirects keep working.
 - Use `import { load } from 'js-yaml'`. There is no default export, and the build breaks with the default import.
 
 ## Conventions
