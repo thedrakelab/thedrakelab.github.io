@@ -5,6 +5,16 @@ name: Check pull request
 
 on:
   pull_request:
+  # Also check pushes to any other branch in this repo, so a branch is checked even
+  # before its pull request is opened. Pull requests from forks are checked by the
+  # pull_request trigger above.
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read

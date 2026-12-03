@@ -1,4 +1,4 @@
-# Ocean and Climate Dynamics Group — Website
+# Ocean and Climate Dynamics — Website
 
 This repository is the source for our group website. The site is **fully static**: it is built automatically by GitHub Actions and served by GitHub Pages. There is no server and no database. Every page is generated from plain text files in this repo.
 
@@ -24,6 +24,7 @@ Photos go in `public/images/` (see [Images](#images)). Publications are **automa
 1. Navigate to the file on GitHub (or to the folder, if you're adding a new file).
 2. Click the **pencil icon** (edit) or **Add file → Create new file**. To add a photo, use **Add file → Upload files** inside `public/images/people/`.
 3. Make your edits. Copy an existing file as a template if you're unsure.
+   **Photos must be uploaded as files** (step 2), named to match the `photo:` line in your file, e.g. `jane-doe.jpg`. Don't paste or drag a photo into the pull request's description or comment box: GitHub stores those outside the repository, so the site can't use them.
 4. Click **Commit changes…**, choose **"Create a new branch for this commit and start a pull request"**, and give it a short description (e.g. "Add Jane Doe to people").
 5. Open the pull request. GitHub automatically **builds the site and checks for errors** (typos in the header block, missing images, broken links). A green ✓ means everything is fine. The built site is attached to the check as a downloadable `site-preview` artifact if you want to look at it.
 6. Henri (or a designated maintainer) reviews and merges. The live site updates a couple of minutes after merging.
@@ -197,8 +198,9 @@ src/             page templates and styles (rarely needs editing)
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 3. **Settings → Actions → General → Workflow permissions:** check **"Allow GitHub Actions to create and approve pull requests"** (needed for the weekly publications PR).
 4. For the automatic CV: in Overleaf, **Account Settings → Git Integration → Generate token**, then add it here under **Settings → Secrets and variables → Actions → New repository secret** with the name `OVERLEAF_TOKEN`. Overleaf tokens expire, so generate a new one and update the secret when the deploy run warns that the CV was not updated.
-5. Optional: **Settings → Branches → Add rule for `main`** requiring the "Check pull request" status and one review, so all changes go through PRs.
-6. Optional: add a custom domain under **Settings → Pages**. The site handles both `https://<owner>.github.io/<repo>/` and custom domains automatically.
+5. **Settings → Branches → Add branch ruleset for `main`**: require a pull request before merging, and require the **`build`** status check ("Check pull request") to pass. Without this, a PR whose check failed can still be merged and break the deploy.
+6. **Add every group member to the `thedrakelab` organization** (Org settings → People → Invite). GitHub does not run workflows on a pull request from a first-time outside contributor until a maintainer clicks **Approve and run** on the PR, so until then their PRs show no check at all. Org members' PRs are checked automatically. (Alternatively, Settings → Actions → General → "Approval for running fork pull request workflows" → *Require approval for first-time contributors who are new to GitHub*.)
+7. Optional: add a custom domain under **Settings → Pages**. The site handles both `https://<owner>.github.io/<repo>/` and custom domains automatically.
 
 ---
 
