@@ -10,6 +10,10 @@ export default defineConfig({
   site: process.env.SITE_URL || 'http://localhost:4321',
   base: process.env.BASE_PATH || '/',
   trailingSlash: 'ignore',
+  // Put the CSS inside each page instead of a separate hashed file. GitHub Pages lets browsers cache
+  // HTML for 10 minutes; after a deploy, a cached page would otherwise ask for the previous deploy's
+  // CSS file, which no longer exists, and render unstyled until refreshed.
+  build: { inlineStylesheets: 'always' },
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex, rehypeBasePath],
