@@ -27,9 +27,13 @@ The site is complete and verified on Henri's Mac. Everything below has been buil
 - **Build and link check pass with 0 broken links**, both at the root base path and with
   `BASE_PATH=/group-website`.
 
-**Next step:** `git init`, first commit, create the GitHub repo, and push. Commit or push only when Henri
-asks. Then set Pages source to GitHub Actions, and allow Actions to create PRs
-(Settings → Actions → General). See "One-time setup (maintainer)" in `README.md`.
+**Live** at https://thedrakelab.github.io/ from `thedrakelab/thedrakelab.github.io`, deployed by `deploy.yml`.
+Group members contribute through PRs from forks. Lab-wide conventions, decisions and the repo list live in the
+private `thedrakelab/hub` repo; colors, fonts and logo come from `thedrakelab/style`.
+
+**Open (Henri):** make the `build` check required on `main` and add group members to the org (README,
+"One-time setup" steps 5–6). Until then, fork PRs from new contributors show no check until approved, and a
+failing PR can be merged (this broke deploys from 2026-11-18 to 2026-12-03).
 
 ### Local environment notes (2026-11-18)
 - Node and ffmpeg were not installed on this Mac; both were installed with Homebrew
@@ -50,7 +54,7 @@ asks. Then set Pages source to GitHub Actions, and allow Actions to create PRs
 - Rohan Vaswani and Aaron Wang are marked `status: alumni` because the old site listed them under Alumni, but
   they appear in the April 2026 group photo.
 - Hanchao Chen: the bio says he joined in fall 2022, which is before Henri started at UCI in 2023.
-- Zijie Zhao has no bio. Ran and Zijie have no `start`. Alumni have empty `next:`.
+- Ran has no `start`, and his bio lacks when he joined and his background (requested on #3). Alumni have empty `next:`.
 - People→project assignments (`projects:` in people files) were inferred from bios and need review.
 - The latest news item is from Jan 2023. Henri may want to add recent items, e.g. his 2026 Packard Fellowship.
 - Zenodo `10.5281/zenodo.15085089` and `zenodo.15086631` look like near-duplicates. Hide one via

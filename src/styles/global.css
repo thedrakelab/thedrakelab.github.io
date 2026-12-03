@@ -4,15 +4,16 @@
   --line: #dde3e9;
   --bg: #ffffff;
   --bg-soft: #f4f7f9;
-  /* UCI brand colors (https://brand.uci.edu) */
+  /* Lab identity colors, from thedrakelab/style (palette.yml) */
   --uci-blue: #0064a4;
   --uci-gold: #ffd200;
+  --navy: #0b1e33;
   --accent: var(--uci-blue);
   --accent-2: #00406e;
   --radius: 10px;
   --wrap: 1080px;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -29,9 +30,11 @@ h3 { font-size: 1.2rem; margin: 1.6rem 0 0.5rem; }
 .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; z-index: 10; }
 
 /* Header */
-.site-header { background: var(--uci-blue); color: #fff; border-bottom: 3px solid var(--uci-gold); }
+.site-header { background: var(--navy); color: #fff; border-bottom: 3px solid var(--uci-gold); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .9rem; padding-bottom: .9rem; }
-.brand { color: #fff; text-decoration: none; display: flex; flex-direction: column; }
+.brand { color: #fff; text-decoration: none; display: flex; align-items: center; gap: .75rem; }
+.brand-mark { width: 44px; height: 44px; flex: none; }
+.brand-text { display: flex; flex-direction: column; }
 .brand:hover { color: #fff; }
 .brand-title { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
 .brand-sub { font-size: .8rem; opacity: .8; }
@@ -42,7 +45,7 @@ h3 { font-size: 1.2rem; margin: 1.6rem 0 0.5rem; }
 .header-inner { position: relative; }
 @media (max-width: 860px) {
   .menu-btn { display: block; }
-  .menu { display: none; position: absolute; right: 1rem; top: 100%; background: var(--uci-blue); flex-direction: column; padding: .5rem; border-radius: var(--radius); z-index: 5; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  .menu { display: none; position: absolute; right: 1rem; top: 100%; background: var(--navy); flex-direction: column; padding: .5rem; border-radius: var(--radius); z-index: 5; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
   .menu.open { display: flex; }
 }
 
