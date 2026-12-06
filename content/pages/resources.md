@@ -32,5 +32,6 @@ The following papers clearly and concisely present paradigm-shifting ideas on th
 - **Available potential energy and mixing in density-stratified fluids.** Winters, Lombard, Riley, D'Asaro (1995), *Journal of Fluid Mechanics*. [[DOI](https://doi.org/10.1017/S002211209500125X)]
 - **A simple predictive model for the structure of the oceanic pycnocline.** Gnanadesikan (1999), *Science*. [[DOI](https://doi.org/10.1126/science.283.5410.2077)]
 - **Horizontal convection is non-turbulent.** Paparella and Young (2002), *Journal of Fluid Mechanics*. [[DOI](https://doi.org/10.1017/S0022112002001313)]
+- **Characterizing Transport between the Surface Mixed Layer and the Ocean Interior with a Forward and Adjoint Global Ocean Transport Model.** Primeau (2005), *Journal of Physical Oceanography*. [[DOI](https://doi.org/10.1175/JPO2699.1)]
 - **On the Origins of the Oceanic Ultraviolet Catastrophe.** Dematteis, Polzin, Lvov (2022), *Journal of Physical Oceanography*. [[DOI](https://journals.ametsoc.org/view/journals/phoc/52/4/JPO-D-21-0121.1.xml)]
 - **Quantifying the physical processes leading to atmospheric hot extremes at a global scale.** Röthlisberger and Papritz (2024), *Nature Geoscience*. [[DOI](https://doi.org/10.1038/s41561-023-01126-1)]

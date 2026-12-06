@@ -30,9 +30,7 @@ The following additional qualifications are not necessary but will strengthen an
 
 ## Postdocs
 
-**Postdoctoral Scholar – Synchronous Ice Sheet–Earth System Modeling:** [see the posting and apply](https://recruit.ap.uci.edu/JPF10422) (UC Recruit JPF10422).
-
-**How to apply:** apply through the posting above. Before you do, email Henri at [hfdrake@uci.edu](mailto:hfdrake@uci.edu) with your CV and a paragraph about what you would want to work on — it is the quickest way to find out whether the fit is right.
+There are currently no funded postdoc positions in the lab.
 
 **Postdoc fellowships:** Prospective postdocs are encouraged to apply to the independent research fellowships listed below, which fund the applicant to pursue an independent research program they develop themselves. Applicants interested in listing Henri as a faculty host/advisor are encouraged to reach out to him beforehand to ensure the project fits within the scope of the group and that we can provide the expertise and resources required for the project to be successful.
 
